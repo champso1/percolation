@@ -1,0 +1,11 @@
+CompileFlags:
+  CompilationDatabase: ./bin/clang-release-win
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: false
+  Designators: false
+  BlockEnd: false
+  DefaultArguments: false
+  TypeNameLimit: 24

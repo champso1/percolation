@@ -1,0 +1,17 @@
+{
+    "version": 8,
+    "configurePresets": [
+		{
+            "name": "clang-release-win",
+            "displayName": "clang-release-win",
+            "description": "Using clang compilers",
+            "binaryDir": "${sourceDir}/bin/${presetName}",
+			"generator": "Ninja",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "C:/msys64/ucrt64/bin/clang.exe",
+                "CMAKE_CXX_COMPILER": "C:/msys64/ucrt64/bin/clang++.exe",
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        }
+    ]
+}

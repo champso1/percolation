@@ -1,0 +1,18 @@
+set terminal pdfcairo enhanced color notransparent
+
+set output 'Pp.pdf'
+set xlabel 'p'
+set ylabel 'P(p)'
+set title "P(p) vs. p"
+
+set xrange[0.3:0.8]
+
+set arrow 1 from 0.59274,graph 0 to 0.59274,graph 1 nohead lw 2 lc rgb 'red' dt 2
+set arrow 2 from graph 0,0.5 to graph 1,0.5 nohead lw 2 lc rgb 'red' dt 2
+set label 1 'P(p) = 0.5' at graph 0,0.5 offset 1,0.8
+set label 2 'p_c = 0.59274' at graph 0.5974,1 offset -12,-1
+
+plot 'example_pps_25.dat'  with lines lw 2 title 'L = 25',\
+'example_pps_75.dat'  with lines lw 2 title 'L = 75',\
+'example_pps_150.dat' with lines lw 2 title 'L = 150',\
+'example_pps_200.dat' with lines lw 2 title 'L = 200'

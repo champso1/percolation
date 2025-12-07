@@ -1,0 +1,7 @@
+set terminal pdfcairo enhanced color notransparent
+
+set output 's.pdf'
+set title 'Average side s of finite sized clusters'
+set xlabel 'log(p-p_c)'
+set ylabel 'log(s)'
+plot 'gamma.dat' with lines lw 2 notitle

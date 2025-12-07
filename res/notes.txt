@@ -1,0 +1,32 @@
+;; This buffer is for text that is not saved, and for Lisp evaluation.
+;; To create a file, visit it with ‘C-x C-f’ and enter text in its buffer.
+
+
+
+lmin = 1500
+lmax = 2000
+sim_count = 20
+
+-> dl = 25   (lmax-lmin)/sim_count = (2000-1500)/20 = 500/20 = 25
+-> 1500, 1525, 1550, ..., 1975 (does not include the final value
+
+num_threads = 5
+l_per_thread = 4    sim_count/num_threads = 20/5 = 4
+
+thread1 = [1500, 1525, 1550, 1575]
+thread2 = [1600, 1625, 1650, 1675]
+thread3 = [1700, 1725, 1750, 1775]
+thread4 = [1800, 1825, 1850, 1875]
+thread5 = [1900, 1925, 1950, 1975]
+
+
+lmin = 1500
+for (i=0; i<num_threads; ++i)
+{
+	new thread(lmin, lmin + (l_per_thread - 1)*dl)
+	lmin += l_per_thread*dl
+}
+
+
+new thread(1500, 1500 + 3*25) = (1500, 1575)
+	lmin += 4*25 = 100  -> 1600

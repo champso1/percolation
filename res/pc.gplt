@@ -1,0 +1,10 @@
+set terminal pdfcairo enhanced color notransparent
+
+set output 'pc.pdf'
+set title '<p_c(L)> vs. p_c + AL@^{-1/{/Symbol n}}'
+set xlabel 'p_c + AL@^{-1/{/Symbol n}}'
+set ylabel '<p_c(L)>'
+
+plot 'all_data.dat' using 1:2 with lines lw 2 title 'data',\
+'' using 1:(0.592748 - 0.124404*($1)**(-1.48304)) with lines lw 2 title 'fit'
+#plot 'all_data.dat' using (log10($1)):(log10(abs(0.59275-$2))) with lines lw 2 notitle

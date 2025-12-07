@@ -1,0 +1,4 @@
+set terminal pdfcairo enhanced color notransparent
+
+set output 'fit.pdf'
+plot 'all_data.dat' using (log10($1)):(log10(abs(0.59274-$2))) skip 1 with lines lw 2 notitle

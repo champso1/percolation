@@ -1,0 +1,13 @@
+set terminal pdfcairo enhanced color notransparent
+
+set output 'gamma.pdf'
+set title 'S(p)/N vs. (p_c-p)   (logscale)'
+set logscale x
+set logscale y
+set format y "%.0e"
+set xlabel 'p_c-p'
+set ylabel 'S(p)/N'
+set xtics (".01" 0.01, ".03" 0.03, ".05" 0.05, ".07" 0.07, ".09" 0.09, ".1" 0.0999)
+
+plot 'gamma.dat' using (10.**$1):(10.**$2) skip 1 with lines lw 2 title 'data',\
+'' using (10.**$1):(10.**$3) skip 1 with lines lw 2 title 'fit'
